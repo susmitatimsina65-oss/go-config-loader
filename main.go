@@ -33,3 +33,12 @@ func main() {
 	}
 	fmt.Printf("Host: %s, Port: %d, Debug: %v\n", cfg.Host, cfg.Port, cfg.Debug)
 }
+
+func LoadFromEnv() *Config {
+	port := 8080
+	return &Config{
+		Host:  os.Getenv("APP_HOST"),
+		Port:  port,
+		Debug: os.Getenv("APP_DEBUG") == "true",
+	}
+}
